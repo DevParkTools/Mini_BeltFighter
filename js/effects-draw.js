@@ -55,10 +55,12 @@ function topFx(){
     break;
    }
    case 'arrow':{
+    DPFX.streak(lx,sx,sy,q.vx||q.dir||0,q.vy||0,34,8,'#ffe9b0',.6);
     lx.save();lx.translate(sx,sy);lx.rotate(time*0.3);lx.scale(1.1,1.1);part(lx,'band');lx.restore();
     break;
    }
    case 'orb':
+    DPFX.streak(lx,sx,sy,q.vx||q.dir||0,q.vy||0,40,16,'#78dcff',.7);
     pdisc(sx,sy,11,'#78dcff',0.35);
     pdisc(sx,sy,7,'#bff2ff',1);
     pdisc(sx-1,sy-1,3,'#ffffff',1);

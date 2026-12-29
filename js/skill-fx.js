@@ -22,6 +22,7 @@ function rayFx(x,y,z,n,r0,r1,w,life,c){
 function drawBm(q){
  if(q.k==='fl'){
   lx.globalAlpha=q.a*clamp(q.life/q.max,0,1);lx.fillStyle=q.c;lx.fillRect(0,0,LW,LH);lx.globalAlpha=1;
+  if(P&&q.a>=.3)DPFX.flare(lx,lxp(P.x+P.dir*60),lyp(P.y-P.z-50),90,LW/2,LH/2,q.life/q.max*.7,'#dff0ff');
   return;
  }
  const u=1-q.life/q.max;

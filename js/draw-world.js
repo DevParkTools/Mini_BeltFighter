@@ -1,5 +1,8 @@
 'use strict';
+const daR=new DPFX.Ribbon(16),boR=new DPFX.Ribbon(18);
 function drawPlayerPx(){
+ if(P.st==='dash'||P.st==='skill'&&P.k===1)daR.push(P.x/PXK,(P.y-P.z-46)/PXK,60);else daR.fade();
+ daR.draw(lx,P.x/PXK-lxp(P.x),(P.y-P.z)/PXK-lyp(P.y-P.z),30,'#9fdcff',.5);
  applyHeroLook();
  const p=P,po=poseP(p);
  let a=1;
@@ -13,6 +16,7 @@ function drawPlayerPx(){
 function drawEnemyPx(e){
  if(e.dummy){drawDummyPx(e);return;}
  const t=e.t,po=poseE(e);
+ if(e.boss){if(e.st==='atk'&&e.am==='charge'&&e.stT>=34)boR.push(e.x/PXK,(e.y-e.z-60)/PXK,80);else boR.fade();boR.draw(lx,e.x/PXK-lxp(e.x),(e.y-e.z)/PXK-lyp(e.y-e.z),54,'#ff7a5a',.45);}
  let a=1;
  if(e.st==='dead')a=clamp(e.fade/25,0,1);
  if(e.fadeA!==undefined&&e.fadeA<1)a=Math.min(a,e.fadeA);
