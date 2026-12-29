@@ -51,6 +51,7 @@ function titleNew(){
  sfx.ui();ensureAudio();pickSlot(slotEmpty);newGame();
 }
 function titleVersus(){sfx.ui();ensureAudio();mp.open();}
+function titleRotate(){sfx.ui();ensureAudio();DPRotate.toggle();}
 function titleHero(x,y,sc){
  const po=rpo();po.bob=Math.sin(time*0.09)*1.1;po.a1=0.6;
  HERO.wc=WCOL[Math.min(3,Math.floor(save.wlv/3))];
@@ -71,9 +72,10 @@ function drawTitle(){
   
   const bw=Math.min(180,LW-40),x=(LW-bw)>>1;
   if(has){uiBtn(x,244,bw,28,'이어하기',titleContinue,true);ptx(slotLabel,cx,LH-5,'#ffffff','center',1,false,true);}
-  uiBtn(x,has?278:261,bw,28,'새 게임',titleNew,!has);
-  uiBtn(x,has?312:295,(bw>>1)-3,28,'저장 슬롯',titleOpenSlots,false);
-  uiBtn(x+(bw>>1)+3,has?312:295,(bw>>1)-3,28,'남매 대결',titleVersus,true);
+  uiBtn(x,has?278:261,(bw>>1)-3,28,'새 게임',titleNew,!has);
+  uiBtn(x+(bw>>1)+3,has?278:261,(bw>>1)-3,28,'남매 대결',titleVersus,true);
+  uiBtn(x,has?312:295,DPRotate.can?(bw>>1)-3:bw,28,'저장 슬롯',titleOpenSlots,false);
+  if(DPRotate.can)uiBtn(x+(bw>>1)+3,has?312:295,(bw>>1)-3,28,'화면 회전',titleRotate,false);
   uiPrimary=has?titleContinue:titleNew;
  }else{
   const hx=Math.round(LW*0.66);
@@ -81,9 +83,10 @@ function drawTitle(){
   
   
   if(has){uiBtn(40,150,180,34,'이어하기',titleContinue,true);ptx(slotLabel,40,292,'#ffffff','left',1,false,true);}
-  uiBtn(40,has?192:150,180,34,'새 게임',titleNew,!has);
-  uiBtn(40,has?234:192,87,34,'저장 슬롯',titleOpenSlots,false);
-  uiBtn(133,has?234:192,87,34,'남매 대결',titleVersus,true);
+  uiBtn(40,has?192:150,87,34,'새 게임',titleNew,!has);
+  uiBtn(133,has?192:150,87,34,'남매 대결',titleVersus,true);
+  uiBtn(40,has?234:192,DPRotate.can?87:180,34,'저장 슬롯',titleOpenSlots,false);
+  if(DPRotate.can)uiBtn(133,has?234:192,87,34,'화면 회전',titleRotate,false);
   uiPrimary=has?titleContinue:titleNew;
  }
  drawTFx();

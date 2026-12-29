@@ -48,6 +48,6 @@ const mp=DPMulti.setup({
 });
 {
  const s=document.createElement('style');
- s.textContent='@media(orientation:portrait){.hud{top:calc(env(safe-area-inset-top,0px) + 118px)!important}}';
+ s.textContent='@media(orientation:portrait){.hud{top:calc(env(safe-area-inset-top,0px) + 196px)!important}}';
  document.getElementById('dp-multi').shadowRoot.appendChild(s);
 }
