@@ -5,13 +5,7 @@ function openPause(){
   {t:'계속하기',f:()=>{menu=null;}},
   {t:'심부름 목록',f:openQuestLog},
   {t:'장비',f:()=>{menu=null;invUI={sel:-1};}},
-  {t:()=>'효과음: '+(save.set.snd?'켜짐':'꺼짐'),f:()=>{save.set.snd=!save.set.snd;writeSave();}},
-  {t:()=>'배경음: '+(save.set.bgm?'켜짐':'꺼짐'),f:()=>{save.set.bgm=!save.set.bgm;writeSave();}},
-  {t:()=>'진동: '+(save.set.vib?'켜짐':'꺼짐'),f:()=>{save.set.vib=!save.set.vib;writeSave();}},
-  {t:()=>'버튼 투명도: '+['낮음','보통','높음'][save.set.alpha],f:()=>{save.set.alpha=(save.set.alpha+1)%3;writeSave();}},
-  {t:()=>'조작: '+(save.set.wasd?'WASD + JKL':'방향키 + XC'),f:()=>{save.set.wasd=!save.set.wasd;writeSave();}},
-  ...(DPRotate.can?[{t:()=>'화면 회전: '+(DPRotate.on?'켜짐':'꺼짐'),f:DPRotate.toggle}]:[]),
-  {t:'전체화면 전환',f:()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();}catch(e){}}},
+  {t:'설정',f:()=>DPSettings.open()},
   {t:mode==='dungeon'?'청소 포기 (거실로)':'타이틀로',f:()=>{menu=null;if(mode==='dungeon')startTown(1050,3);else toTitle();}},
   {t:'데이터 초기화',f:openReset}
  ]};

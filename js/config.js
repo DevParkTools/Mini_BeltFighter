@@ -1,6 +1,6 @@
 'use strict';
 const cv=document.getElementById('c');
-const ctx=cv.getContext('2d');
+const ctx=cv.getContext('2d',{alpha:false});
 const TAU=Math.PI*2;
 const GRAV=0.6;
 const LANE_T=345,LANE_B=508,VH=540;

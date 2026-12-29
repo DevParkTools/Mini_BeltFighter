@@ -6,12 +6,13 @@ function ensureAudio(){
 }
 function tone(f,d,type,vol,slide,bgm){
  if(!AC||AC.state!=='running')return;
- if(bgm?!save.set.bgm:!save.set.snd)return;
+ const k=OPT.mute?0:bgm?OPT.bgm:OPT.sfx;
+ if(k<=0)return;
  const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
  o.type=type||'square';
  o.frequency.setValueAtTime(f,t);
  if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),t+d);
- g.gain.setValueAtTime(vol||0.06,t);
+ g.gain.setValueAtTime((vol||0.06)*k,t);
  g.gain.exponentialRampToValueAtTime(0.0001,t+d);
  o.connect(g);g.connect(AC.destination);
  o.start(t);o.stop(t+d);
@@ -69,7 +70,7 @@ const TRK={
 };
 let BG=null,BGN=null,bgKey='',bgStep=0,bgNext=0;
 function bgPick(){
- if(!save||!save.set||!save.set.bgm)return null;
+ if(OPT.mute||OPT.bgm<=0)return null;
  if(mode==='title')return 'title';
  if(mode==='town'||mode==='result')return 'town';
  if(mode==='dungeon'&&D){
@@ -112,7 +113,7 @@ function bgmTick(){
  const key=bgPick(),now=AC.currentTime;
  if(key!==bgKey){
   bgKey=key;bgStep=0;bgNext=now+0.12;
-  BG.gain.cancelScheduledValues(now);BG.gain.setValueAtTime(0.0001,now);BG.gain.linearRampToValueAtTime(0.9,now+0.5);
+  BG.gain.cancelScheduledValues(now);BG.gain.setValueAtTime(0.0001,now);BG.gain.linearRampToValueAtTime(0.9*OPT.bgm,now+0.5);
  }
  if(!key)return;
  const T=TRK[key],st=60/T.bpm/2,L=T.lead,B=T.bass;
@@ -134,4 +135,5 @@ function bgmTick(){
   bgStep++;bgNext+=st;
  }
 }
-function vib(ms){if(save.set.vib&&navigator.vibrate)navigator.vibrate(ms);}
+function applyVol(){if(BG&&bgKey&&!OPT.mute&&OPT.bgm>0){BG.gain.cancelScheduledValues(AC.currentTime);BG.gain.setValueAtTime(0.9*OPT.bgm,AC.currentTime);}}
+function vib(ms){if(OPT.vib&&navigator.vibrate)navigator.vibrate(ms);}

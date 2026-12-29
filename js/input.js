@@ -2,7 +2,7 @@
 function press(k){buf[k]=9;}
 function readMove(){
  let x=0,y=0;
- const wz=save.set.wasd;
+ const wz=OPT.wasd;
  if(keys.ArrowLeft||(wz&&keys.KeyA))x-=1;
  if(keys.ArrowRight||(wz&&keys.KeyD))x+=1;
  if(keys.ArrowUp||(wz&&keys.KeyW))y-=1;
@@ -67,7 +67,7 @@ cv.addEventListener('pointerdown',e=>{
   if((k==='s3'||k==='s4')&&!save.cls)continue;
   if(Math.hypot(e.clientX-b.x,e.clientY-b.y)<=b.rr*(npcHit?1:1.15)){tapN=null;tapG=null;b.down=e.pointerId;if(k==='sk')swp={id:e.pointerId,x:e.clientX,y:e.clientY,done:false};else press(k);return;}
  }
- if(touchUI&&e.clientX<W*0.55&&!stk.on&&(!portrait||e.clientY>VH*S)){
+ if(touchUI&&(OPT.left?W-e.clientX:e.clientX)<W*0.55&&!stk.on&&(!portrait||e.clientY>VH*S)){
   stk.on=true;stk.id=e.pointerId;
   stk.cx=clamp(e.clientX,stk.rad+8,W-stk.rad-8);
   stk.cy=clamp(e.clientY,stk.rad+8,H-stk.rad-8);
@@ -121,7 +121,7 @@ window.addEventListener('keydown',e=>{
  keys[c]=true;
  if(!playing()){uiKey(c);return;}
  if(c==='Escape'||c==='KeyP'){openPause();return;}
- const k=(save.set.wasd?KEYS_B:KEYS_A)[c];
+ const k=(OPT.wasd?KEYS_B:KEYS_A)[c];
  if(k)press(k);
 });
 window.addEventListener('keyup',e=>{keys[e.code]=false;});

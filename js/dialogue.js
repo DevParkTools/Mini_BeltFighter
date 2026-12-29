@@ -17,7 +17,7 @@ function talk(n){
  if(n.id==='gate'||n.id==='rift'){gateMenu();return;}
  if(n.id==='lift'){liftMenu();return;}
  if(n.id==='store'){say(n.n,'나 백수 아니고 창고 담당이야. 가방 정리해 줄까?',[{t:'가방 열기',f:()=>{dlg=null;openEquip(0);}},{t:'대화 종료',f:()=>{dlg=null;}}]);return;}
- if(n.id==='inn'){say(n.n,'아이고 내 새끼. 밥 먹고 한숨 자면 의욕이 돌아온단다.',[{t:'밥 먹고 자기 (200원 · 의욕 +30)',f:()=>{
+ if(n.id==='inn'){say(n.n,'아이고 내 새끼. 밥 먹고 푹 자면 의욕이 30 찬단다.',[{t:'밥 먹고 자기 (200원)',f:()=>{
   fatTick();
   if(save.fat>=100){say(n.n,'아직 쌩쌩하구나. 밥은 이따 또 먹자.',null);return;}
   if(save.gold<200){say(n.n,'용돈이 모자라네. 할미도 연금날이 아직이야.',null);return;}

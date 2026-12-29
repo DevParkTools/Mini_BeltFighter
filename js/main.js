@@ -14,8 +14,10 @@ function newGame(){
 let lastT=performance.now(),acc=0;
 const DT=1000/60;
 function loop(now){
- acc+=Math.min(100,now-lastT);lastT=now;
- while(acc>=DT){
+ let d=Math.min(100,now-lastT);lastT=now;
+ if(Math.abs(d-DT)<1.5)d=DT;
+ acc+=d;
+ while(acc>=DT-0.01){
   acc-=DT;
   if(playing())step();else time++;
  }
@@ -40,7 +42,6 @@ const fontReady=Promise.race([
 Promise.all([fontReady,...[ATI,TTI,TPI,DOORI].map(i=>i.decode().catch(()=>{}))]).then(()=>{
  artInit();
  layout();
- buildAssets();
  setInterval(bgmTick,50);
  requestAnimationFrame(loop);
 });

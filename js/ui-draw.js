@@ -19,7 +19,6 @@ function uiBtn(x,y,w,h,label,f,sel){
 }
 function wrap(text,maxW){
  lx.save();
- lx.setTransform(KR,0,0,KR,0,0);
  lx.font='11.5px '+FNT9;
  const out=[];
  let cur='';

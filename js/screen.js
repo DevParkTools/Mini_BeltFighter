@@ -27,7 +27,7 @@ function safeInset(){
  return r;
 }
 function layout(){
- DPR=Math.min(window.devicePixelRatio||1,2.5);
+ DPR=DPQuality.ratio;
  W=window.innerWidth;H=window.innerHeight;
  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
  cv.style.width=W+'px';cv.style.height=H+'px';
@@ -46,8 +46,7 @@ function layout(){
  OX=Math.floor((W-VW*S)/2*DPR)/DPR;
  OY=Math.floor(((portrait?Math.max(safeInset().t,(H*0.7-VH*S)/2):(H-VH*S)/2))*DPR)/DPR;
  initLO();
- if(AS.ready)AS.vig=buildVig();
- KU=clamp(portrait?W/520:H/390,0.62,1.25);
+ KU=clamp(portrait?W/470:H/390,0.62,1.25)*OPT.bsz;
  const SF=safeInset();
  const ax=W-16*KU-SF.r,ay=H-16*KU-SF.b;
  for(const k in OFS){const b=BTN[k];b.x=ax+OFS[k][0]*KU;b.y=ay+OFS[k][1]*KU;b.rr=b.r*KU;b.down=-1;}
@@ -55,4 +54,5 @@ function layout(){
  stk.dx=stk.rad+24*KU+SF.l;stk.dy=H-stk.rad-24*KU-SF.b;
  BTN.pot.x=stk.dx-34*KU;BTN.pot.y=stk.dy-stk.rad-52*KU;BTN.pot.rr=BTN.pot.r*KU;BTN.pot.down=-1;
  BTN.mpot.x=stk.dx+40*KU;BTN.mpot.y=stk.dy-stk.rad-52*KU;BTN.mpot.rr=BTN.mpot.r*KU;BTN.mpot.down=-1;
+ if(OPT.left){for(const k in BTN)BTN[k].x=W-BTN[k].x;stk.dx=W-stk.dx;}
 }

@@ -27,7 +27,7 @@ function skillRing(b,open,cell){
    pxDisc(ctx,b.x+o[1]*b.rr,b.y+o[2]*b.rr,cell,cell,ready?'#7fe0ff':'#a8866a');
    continue;
   }
-  const r=28*KU,x=b.x+(j===1?-(b.rr+r):-r*0.2),y=b.y+(j===1?0:o[2]*(b.rr+r));
+  const r=28*KU,sd=OPT.left?-1:1,x=b.x-sd*(j===1?b.rr+r:r*0.2),y=b.y+(j===1?0:o[2]*(b.rr+r));
   pxDisc(ctx,x,y,r+cell,cell,'#2b1d1a');
   pxDisc(ctx,x,y,r,cell,ready?'#9fd0ff':'#a8866a');
   pxDisc(ctx,x,y,r-cell,cell,'#ff8a3a');
@@ -38,7 +38,7 @@ function skillRing(b,open,cell){
 }
 function drawControls(){
  if(!touchUI||!playing())return;
- const al=[0.4,0.65,0.92][save.set.alpha];
+ const al=OPT.bop;
  ctx.save();
  ctx.setTransform(DPR,0,0,DPR,0,0);
  ctx.imageSmoothingEnabled=false;
@@ -121,7 +121,7 @@ const PCS_FB=[pcPress('s0'),pcPress('s1'),pcPress('s2'),pcPress('s3'),pcPress('s
 function drawPcBar(){
   const PCS=save.cls?PCS_B:PCS_A;
  const PCS_F=save.cls?PCS_FB:PCS_FA;
- const sw=28,sh=36,gap=4,n=PCS.length,tw=n*sw+(n-1)*gap,x0=(LW-tw)>>1,y0=LH-sh-8;
+ const sw=46,sh=36,gap=4,n=PCS.length,tw=n*sw+(n-1)*gap,x0=(LW-tw)>>1,y0=LH-sh-8;
  pPanel(x0-5,y0-5,tw+10,sh+10,'#4a2a1e','#ffd24a');
  for(let i=0;i<n;i++){
   const x=x0+i*(sw+gap),k=PCS[i][1];
@@ -134,13 +134,13 @@ function drawPcBar(){
    else{fr=P.cd[k]/s.cd;if(P.mp<s.mp)dim=true;}
   }else if(k==='p'){nm='힘';sub=String(save.pot);ic='#ff8a9a';dim=save.pot<=0;}
   else{nm='깡';sub=String(save.mpot);ic='#7ab8ff';dim=save.mpot<=0;}
-  if(typeof k==='number')skIcon(lx,k,x+6,y0+10,2,fr>0?'#a8866a':dim?'#7a84a8':'#dff0ff');
-  else skIcon(lx,5,x+6,y0+10,2,dim?'#7a84a8':ic);
+  if(typeof k==='number')skIcon(lx,k,x+15,y0+10,2,fr>0?'#a8866a':dim?'#7a84a8':'#dff0ff');
+  else skIcon(lx,5,x+15,y0+10,2,dim?'#7a84a8':ic);
   ptx(nm,x+(sw>>1),y0+sh-4,dim?'#7a84a8':ic,'center',1,false,true);
   if(fr>0){lx.fillStyle='rgba(0,0,0,0.65)';lx.fillRect(x+1,y0+1,sw-2,Math.round((sh-2)*clamp(fr,0,1)));ptx(String(cdSec(k)),x+(sw>>1),y0+22,'#ffe27a','center',1,false,true);}
   if(sub)ptx(sub,x+sw-3,y0+10,'#ffe27a','right',1,false,true);
   lx.fillStyle='#ffffff';
-  ptx(typeof k==='number'?PCS_K[save.set.wasd?0:1][k]:PCS[i][0],x+4,y0+10,'#ffffff','left',1,false,true);
+  ptx(typeof k==='number'?PCS_K[OPT.wasd?0:1][k]:PCS[i][0],x+4,y0+10,'#ffffff','left',1,false,true);
  }
  const ew=tw+10;
  pbar(x0-5,LH-4,ew,2,save.lv>=20?1:save.exp/expNeed(save.lv),'#e0c34a','#fff0a0','#8a7420');
@@ -175,15 +175,15 @@ function drawRift(){
   const n=m[i],x=nx(n),y=ny(n);
   if(cur.next.includes(i)){
    const f=()=>chooseNode(i);
-   uiBtn(x,y,bw,bh,NT[n.t].n,f,true);
+   uiBtn(x,y,bw,bh,bw<34&&NT[n.t].s||NT[n.t].n,f,true);
    if(!first)first=f;
   }else{
    nrect('#2b1d1a',x,y,bw,bh);
    nrect(n===cur?'#ffe27a':(n.vis?'#4fc24a':NT[n.t].c),x+1,y+1,bw-2,bh-2);
-   ptx(NT[n.t].n,x+(bw>>1),y+15,n===cur?'#1a1424':'#ffffff','center',1,false,n!==cur);
+   ptx(bw<34&&NT[n.t].s||NT[n.t].n,x+(bw>>1),y+15,n===cur?'#1a1424':'#ffffff','center',1,false,n!==cur);
   }
  }
- ptx('찌든때: 센 놈 + 장비 · 이불: 체력 회복',LW>>1,py+ph-10,'#ffe0b8','center',1,false,true);
+ ptx(LW<300?'때: 센 놈 + 장비 · 이불: 회복':'찌든때: 센 놈 + 장비 · 이불: 체력 회복',LW>>1,py+ph-10,'#ffe0b8','center',1,false,true);
  uiPrimary=first;
 }
 function drawGoArrows(){

@@ -14,6 +14,13 @@ for(const k in ET)ET[k].look.id=k;
 for(const n of NPCS)if(n.look)n.look.id=n.id;
 HERO.id='hero';
 let save=loadSave();
+const OPT={bgm:1,sfx:1,mute:0,shake:1,vib:1,bop:0.8,bsz:1,left:0,wasd:0};
+try{
+ const o=JSON.parse(localStorage.getItem('dungeonBreakerOpt')||'null');
+ if(o)Object.assign(OPT,o);
+ else{const s=save.set;OPT.bgm=s.bgm?1:0;OPT.sfx=s.snd?1:0;OPT.vib=s.vib?1:0;OPT.wasd=s.wasd?1:0;OPT.bop=[0.5,0.8,0.95][s.alpha]||0.8;}
+}catch(e){}
+function saveOpt(){try{localStorage.setItem('dungeonBreakerOpt',JSON.stringify(OPT));}catch(e){}}
 const slotInfo=[null,null,null];
 let titleSlots=false,slotBest=-1,slotEmpty=-1,slotLabel='';
 function peekSlot(i){

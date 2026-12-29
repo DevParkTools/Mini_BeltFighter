@@ -1,6 +1,6 @@
 'use strict';
-const PXK=1.5,KR=3;
-let LO=null,lx=null,LO2=null,lx1=null,lx2=null,LW=640,LH=360;
+const PXK=1.5,lx=ctx;
+let KR=3,LW=640,LH=360;
 const C32={};
 const SHD={};
 function c32(h){
@@ -38,16 +38,9 @@ function mixH(a,b,t){
 }
 function initLO(){
  LW=Math.ceil(VW/PXK);LH=Math.ceil(VH/PXK);
- if(!LO)LO=document.createElement('canvas');
- LO.width=LW*KR;LO.height=LH*KR;
- lx1=LO.getContext('2d');
- lx1.imageSmoothingQuality='high';
- if(!LO2)LO2=document.createElement('canvas');
- LO2.width=LW*KR;LO2.height=LH*KR;
- lx2=LO2.getContext('2d');
- lx2.imageSmoothingQuality='high';
- lx=lx1;
+ KR=PXK*S*DPR;
 }
+function lxBase(dx,dy){lx.setTransform(KR,0,0,KR,OX*DPR+(dx||0)*KR,titleOY()*DPR+(dy||0)*KR);}
 function mkCanvas(w,h){
  const c=document.createElement('canvas');
  c.width=w;c.height=h;

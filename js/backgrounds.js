@@ -6,11 +6,10 @@ function tileX(img,off,y,w){
  while(x<w+8){lx.drawImage(img,x,y);x+=iw;}
 }
 const PIMG={};
-for(const k in PLATES){const im=new Image();im.src=PLATES[k].src;PIMG[k]=im;}
-let ridgeA=null,ridgeB=null;
 function plate(k){
- const im=PIMG[k];
- if(im.complete&&im.naturalWidth)lx.drawImage(im,-camLO,0,im.width/2,im.height/2);
+ let im=PIMG[k];
+ if(!im){im=PIMG[k]=new Image();im.src=PLATES[k].src;}
+ if(im.complete&&im.naturalWidth)lx.drawImage(im,-camLO,0,k[0]==='t'?1176:1008,360);
 }
 function plateGlow(k){
  const a=PLATES[k].lights;
@@ -21,11 +20,6 @@ function plateGlow(k){
   pdisc(x,q[1],r+f,q[3],0.07);
   pdisc(x,q[1],Math.round(r*0.55)+f,q[3],0.09);
  }
-}
-function mkRidges(){
- const h=Math.ceil(LANE_T/PXK)+8;
- ridgeA=mkRidge('#211c40','#332a5c','#1a1634',256,120,90,2.3,h);
- ridgeB=mkRidge('#17132e','#241e44','#120f26',208,175,70,6.1,h);
 }
 function bgTown(){
  plate('town'+TF);
@@ -44,13 +38,13 @@ function townObjs(){
   if(!n.prop||!onFloor(n))continue;
   const x=lxp(n.x),y=lyp(n.id==='lift'?250:205);
   ptx(n.id==='rift'?'내 방 문 · 청소 시작':n.n,x,y,n.id==='rift'?'#e0c8ff':'#fff2b0','center',1,false,true);
-  if(near===n)ptx(touchUI?'▼ 대화 버튼':(save.set.wasd?'[F] 이용':'[Space] 이용'),x,y+13,'#ffe27a','center',1,false,true);
+  if(near===n)ptx(touchUI?'▼ 대화 버튼':(OPT.wasd?'[F] 이용':'[Space] 이용'),x,y+13,'#ffe27a','center',1,false,true);
  }
 }
 function bgDungeon(){
  plate('dg'+D.def.id);
 }
-function dgDoor(wx,o,by,open){
+function dgDoor(wx,by,open){
  const dl=lxp(wx),dt=lyp(by)-150;
  if(ART.ready)lx.drawImage(DOORI,dl,dt,77,150);
  const ix=dl+9,iy=dt+6,iw=59,ih=144;
@@ -63,8 +57,8 @@ function dgDoor(wx,o,by,open){
  return dl;
 }
 function dungeonObjs(){
- const o=AS.dg[D.def.id],by=LANE_T+14,r=D.map[D.room],open=D.cleared;
- if(r.next.length){const dl=dgDoor(ROOM_W-20,o,by,open);if(open)ptx('다음 길 ▶',dl-14+Math.round(Math.sin(time*0.15)*5),lyp(by-110),'#ffe27a','center',1,true);}
+ const by=LANE_T+14,r=D.map[D.room],open=D.cleared;
+ if(r.next.length){const dl=dgDoor(ROOM_W-20,by,open);if(open)ptx('다음 길 ▶',dl-14+Math.round(Math.sin(time*0.15)*5),lyp(by-110),'#ffe27a','center',1,true);}
  if(r.t==='r'){
   const x=lxp(DOORX),y=lyp(440);
   pdisc(x,y-8,34,'#ff9a40',0.12);pdisc(x,y-8,20,'#ffc060',0.14);

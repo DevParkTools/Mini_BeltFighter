@@ -34,7 +34,7 @@ function drawNpcPx(n){
  ptx(n.n,lxp(n.x),lyp(n.y-96*gsc(n.sc)),'#fff2b0','center',1,false);
  const m=qMark(n);
  if(m)ptx(m,lxp(n.x),lyp(n.y-116*gsc(n.sc)+Math.sin(time*0.12)*4),m==='?'?'#7fe0ff':'#ffd02e','center',2,true);
- if(Math.abs(n.x-P.x)<85&&Math.abs(n.y-P.y)<45)ptx(touchUI?'▼ 대화 버튼':(save.set.wasd?'[F] 대화':'[Space] 대화'),lxp(n.x),lyp(n.y+20),'#ffe27a','center',1,false,true);
+ if(Math.abs(n.x-P.x)<85&&Math.abs(n.y-P.y)<45)ptx(touchUI?'▼ 대화 버튼':(OPT.wasd?'[F] 대화':'[Space] 대화'),lxp(n.x),lyp(n.y+20),'#ffe27a','center',1,false,true);
 }
 function dpx(c,x,y,w,h){lx.fillStyle=c;lx.fillRect(x,y,w,h);}
 

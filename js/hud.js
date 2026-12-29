@@ -5,9 +5,7 @@ function drawFat(){
  let w,y;
  if(touchUI){
   if(portrait){
-   let top=1e9;
-   for(const k in BTN){const b=BTN[k];if(b.y-b.rr<top)top=b.y-b.rr;}
-   w=Math.min(LW-24,260);y=Math.min(LH-14,Math.round((top-OY)/(S*PXK))-16);
+   w=Math.min(LW-24,260);y=78;
   }else{w=Math.min(150,LW-120);y=LH-14;}
  }
  else{
@@ -26,17 +24,18 @@ function drawHUDPx(){
  const hpv=Math.ceil(P.hp),mpv=Math.floor(P.mp);
  if(hpv!==hudHpV){hudHpV=hpv;hudHp=hpv+'/'+P.maxHp;}
  if(mpv!==hudMpV){hudMpV=mpv;hudMp=mpv+'/'+P.maxMp;}
- nrect('#2b1d1a',5,4,172,54);
- lx.globalAlpha=0.82;nrect('#4a2a1e',6,5,170,52);lx.globalAlpha=1;
+ const hw=Math.min(172,LW-69),hb=hw-54;
+ nrect('#2b1d1a',5,4,hw,54);
+ lx.globalAlpha=0.82;nrect('#4a2a1e',6,5,hw-2,52);lx.globalAlpha=1;
  pdisc(28,30,17,'#2b1d1a',1);
  pdisc(28,30,15,'#ffe0b8',1);
  pdisc(28,30,13,'#e8583a',1);
  pdisc(26,26,6,'#ff8a5a',1);
  ptx('Lv',28,27,'#ffffff','center',1,false,false);
  ptx(String(save.lv),28,39,'#ffffff','center',1,false,false);
- pbar(52,10,118,11,P.hp/P.maxHp,'#d84a4a','#ff8a8a','#8a2a2a');
- pbar(52,26,118,9,P.mp/P.maxMp,'#3f86e0','#8ac0ff','#254f8a');
- pbar(52,40,118,4,save.lv>=20?1:save.exp/expNeed(save.lv),'#e0c34a','#fff0a0','#8a7420');
+ pbar(52,10,hb,11,P.hp/P.maxHp,'#d84a4a','#ff8a8a','#8a2a2a');
+ pbar(52,26,hb,9,P.mp/P.maxMp,'#3f86e0','#8ac0ff','#254f8a');
+ pbar(52,40,hb,4,save.lv>=20?1:save.exp/expNeed(save.lv),'#e0c34a','#fff0a0','#8a7420');
  ptx(hudHp,56,19,'#ffffff','left',1,false,true);
  ptx(hudMp,56,34,'#ffffff','left',1,false,true);
  if(!touchUI)drawPcBar();
@@ -64,14 +63,14 @@ function drawHUDPx(){
  let qy=70;
  for(let i=0;i<hudQ.length;i++){ptx(hudQ[i].s,8,qy,hudQ[i].c,'left',1,false,true);qy+=13;}
  if(mode==='dungeon'&&D&&D.boss&&!D.boss.dying&&D.boss.st!=='dead'){
-  const w=Math.min(280,LW-150),x=(LW-w)>>1;
-  ptx(D.boss.t.n,LW>>1,16,'#ffd0d0','center',1,true,true);
-  pbar(x,22,w,8,D.boss.hp/D.boss.maxHp,'#c83a3a','#ff8a8a','#7a1e1e');
+  const nar=LW<440,w=nar?LW-40:Math.min(280,LW-150),x=(LW-w)>>1,by=nar?96:0;
+  ptx(D.boss.t.n,LW>>1,by+16,'#ffd0d0','center',1,true,true);
+  pbar(x,by+22,w,8,D.boss.hp/D.boss.maxHp,'#c83a3a','#ff8a8a','#7a1e1e');
  }
  if(combo>1){
-  const ck=comboT>100?4:3;
-  ptx(String(combo),LW-10,126,'#ffd45a','right',ck,true,true);
-  ptx('연속 청소',LW-10,138,'#ffffff','right',1,false,true);
+  const ck=comboT>100?4:3,cy=LW<440&&mode==='dungeon'&&D&&D.boss?40:0;
+  ptx(String(combo),LW-10,126+cy,'#ffd45a','right',ck,true,true);
+  ptx('연속 청소',LW-10,138+cy,'#ffffff','right',1,false,true);
  }
  if(banner){
   const a=Math.round(clamp(Math.min(banner.life,banner.max-banner.life)/16,0,1)*4)/4;

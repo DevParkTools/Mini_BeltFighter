@@ -17,8 +17,8 @@ function drawResult(){
  if(!res.items.length)ptx('없음',px+14,y0+26,'#ffd9a0','left',1,false,true);
  if(res.chest)ptx('상자: '+res.chest.n+' ('+GN[res.chest.g]+')',px+14,y0+46,GCOL[res.chest.g],'left',1,false,true);
  const bw=Math.floor((pw-20-8)/3),by=py+ph-30;
- uiBtn(px+10,by,bw,22,res.opened?'열림':'보상 상자',()=>{sfx.ui();openChest();},!res.opened);
- uiBtn(px+14+bw,by,bw,22,'다시 도전',()=>{sfx.ui();retryD();},false);
+ uiBtn(px+10,by,bw,22,res.opened?'열림':LW<300?'상자':'보상 상자',()=>{sfx.ui();openChest();},!res.opened);
+ uiBtn(px+14+bw,by,bw,22,LW<300?'재도전':'다시 도전',()=>{sfx.ui();retryD();},false);
  const f=()=>{sfx.ui();startTown(1050,3);};
  uiBtn(px+18+bw*2,by,bw,22,'거실로',f,res.opened);
  uiPrimary=res.opened?f:()=>{sfx.ui();openChest();};
@@ -28,7 +28,7 @@ function drawOver(){
  dimAll(0.7);
  fullHit(()=>{});
  const ty=Math.round(LH*0.3);
- ptx('청소 포기…',LW>>1,ty,'#ff9a9a','center',3,true,true);
+ ptx('청소 포기…',LW>>1,ty,'#ff9a9a','center',LW<300?2:3,true,true);
  ptx('포기하면 용돈 10%는 엄마 몫입니다.',LW>>1,ty+26,'#ffffff','center',1,false,true);
  const f=()=>{sfx.ui();returnTown(true);};
  let y=ty+44;
@@ -44,21 +44,23 @@ function drawOver(){
 }
 
 function draw(){
- lx=lx1;TXQ.length=0;
+ TXQ.length=0;
  ctx.setTransform(DPR,0,0,DPR,0,0);
  ctx.fillStyle=mode==='title'?'#ffd34a':'#2b1d1a';ctx.fillRect(0,0,W,H);
  uiRects.length=0;uiPrimary=null;uiNum.length=0;
  camLO=Math.round(camX/PXK);
- lx.setTransform(KR,0,0,KR,0,0);
+ ctx.save();
+ ctx.beginPath();ctx.rect(OX,titleOY(),VW*S,VH*S);ctx.clip();
+ lxBase();
  lx.globalAlpha=1;
  if(mode==='title')drawTitle();
  else{
-  const sxk=shake>0?Math.round(rnd(-shake,shake)/PXK):0,syk=shake>0?Math.round(rnd(-shake,shake)/PXK):0;
-  lx.setTransform(KR,0,0,KR,sxk*KR,syk*KR);
+  const sh=OPT.shake?shake/PXK:0;
+  if(sh>0)lxBase(rnd(-sh,sh),rnd(-sh,sh));
   if(mode==='town')bgTown();else if(D)bgDungeon();
   worldPx();
   if(hitstop>2){lx.globalAlpha=0.14;lx.fillStyle='#fff';lx.fillRect(0,0,LW,LH);lx.globalAlpha=1;}
-  lx.setTransform(KR,0,0,KR,0,0);
+  lxBase();
   drawHUDPx();
  }
  uiBase=mode==='title'?0:uiRects.length;
@@ -70,11 +72,13 @@ function draw(){
  if(mode==='dungeon'&&D&&D.pick)drawRift();
  if(mode==='result'&&res)drawResult();
  if(mode==='over')drawOver();
+ blitLO();
+ ctx.restore();
  if(portrait&&mode!=='title'){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.fillStyle='#2b1d1a';ctx.fillRect(0,0,W,OY);ctx.fillRect(0,OY+VH*S,W,H-OY-VH*S);
   ctx.fillStyle='#ffd24a';ctx.fillRect(0,OY+VH*S,W,3);ctx.fillRect(0,OY-3,W,3);
  }
- blitLO();
  if(!uiOverlay())uiFA=false;
  drawFocus();
  drawControls();

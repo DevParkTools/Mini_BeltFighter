@@ -41,13 +41,7 @@ function flushTX(){
  q.length=0;
 }
 function blitLO(){
- ctx.imageSmoothingEnabled=true;
- ctx.drawImage(lx===lx2?LO2:LO,0,0,LW*KR,LH*KR,OX,titleOY(),LW*PXK*S,LH*PXK*S);
  flushTX();
- if(lx===lx1){
-  lx=lx2;
-  lx.setTransform(KR,0,0,KR,0,0);
-  lx.globalAlpha=1;
-  lx.clearRect(0,0,LW,LH);
- }
+ lxBase();
+ lx.globalAlpha=1;
 }
