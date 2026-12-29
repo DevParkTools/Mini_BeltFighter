@@ -880,14 +880,14 @@ function openClass(){
 }
 function shopBuy(k,pr,cnt){
  const c=pr*cnt;
- if(save.gold<c){shopUI.msg='용돈가 부족합니다';shopUI.mt=70;sfx.hurt();return;}
+ if(save.gold<c){shopUI.msg='용돈이 부족합니다';shopUI.mt=70;sfx.hurt();return;}
  save.gold-=c;save[k]+=cnt;writeSave();sfx.coin();
  shopUI.msg='구매 완료 (-'+c+'G)';shopUI.mt=70;
 }
 function shopEnh(){
  if(save.wlv>=10){shopUI.msg='이미 최고 단계입니다';shopUI.mt=70;return;}
  const cost=150*(save.wlv+1),useScroll=save.scroll>0;
- if(!useScroll&&save.gold<cost){shopUI.msg='용돈가 부족합니다 ('+cost+'G)';shopUI.mt=70;sfx.hurt();return;}
+ if(!useScroll&&save.gold<cost){shopUI.msg='용돈이 부족합니다 ('+cost+'G)';shopUI.mt=70;sfx.hurt();return;}
  if(useScroll)save.scroll--;else save.gold-=cost;
  const rate=useScroll?100:clamp(100-save.wlv*9,25,100);
  if(Math.random()*100<rate){save.wlv++;sfx.up();shopUI.msg='강화 성공! 청소도구 +'+save.wlv;}
@@ -968,7 +968,7 @@ function openQuestLog(){
   const st=qState(q);
   if(st==='act'||st==='ready')lines.push((st==='ready'?'[완료 가능] ':'[진행중] ')+q.name+' ('+qProg(q)+'/'+q.n+')');
  }
- if(!lines.length)lines.push('진행 중인 심부름가 없습니다. 거실의 가족에게 말을 걸어보세요.');
+ if(!lines.length)lines.push('진행 중인 심부름이 없습니다. 거실의 가족에게 말을 걸어보세요.');
  lines.push('');
  lines.push('가진 것: 용돈 '+save.gold+' / 비타민 음료 '+save.pot+' / 에너지 음료 '+save.mpot);
  lines.push('양말 한 짝 '+save.herb+' / 500원 '+save.ore+' / 강화 본드 '+save.scroll+' / 청소도구 +'+save.wlv);
