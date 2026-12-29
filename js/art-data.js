@@ -1,0 +1,1 @@
+const PLATES={"town1":{"src":ASSET_DATA.src,"lights":[]},"town2":{"src":ASSET_DATA.src_1,"lights":[]},"town3":{"src":ASSET_DATA.src_2,"lights":[]},"dg1":{"src":ASSET_DATA.src_3,"lights":[]},"dg2":{"src":ASSET_DATA.src_4,"lights":[]},"dg3":{"src":ASSET_DATA.src_5,"lights":[]},"dg4":{"src":ASSET_DATA.src_6,"lights":[]},"dg5":{"src":ASSET_DATA.src_7,"lights":[]}};
