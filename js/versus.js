@@ -30,7 +30,6 @@ const mp=DPMulti.setup({
  game:'Mini_BeltFighter',version:1,title:'남매 청소 대결',desc:'90초 동안 쓰레기를 더 많이 치우면 승리. 6마리마다 상대 방에 쓰레기를 던집니다.',
  rule:'score',time:90,unit:'점',aiScore:[1500,2600,4200],aiStep:100,attackEvery:600,attackText:'남매가 쓰레기를 던졌다!',hudTop:6,
  theme:{accent:'#ff7a3a',accentInk:'#ffffff',bg:'#fff0d8',ink:'#2b1d1a',line:'#2b1d1a',font:'Jua,sans-serif'},
- launcher:{text:'남매 청소 대결',css:'right:14px;top:calc(env(safe-area-inset-top,0px) + 14px)',when:()=>mode==='title'&&!titleSlots&&!menu},
  onPrepare(m){
   ensureAudio();
   if(!VS){vsKeep=save;vsSlot=curSlot;}
