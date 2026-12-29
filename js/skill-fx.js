@@ -12,7 +12,7 @@
 })();
 
 function beamFx(x,y,z,dx,dy,dz,w,life,c,core){PT.push({k:'bm',x,y,z,dx,dy,dz,w,life,max:life,c,core:core||'#ffffff'});}
-function flashFx(a,life,c){PT.push({k:'fl',a,life,max:life,c:c||'#ffffff'});}
+function flashFx(a,life,c){PT.push({k:'fl',a:Math.min(.16,a*.4),life,max:life,c:c||'#ffffff'});}
 function rayFx(x,y,z,n,r0,r1,w,life,c){
  for(let i=0;i<n;i++){
   const a=i/(n-1)*Math.PI,cs=Math.cos(a),sn=Math.sin(a);

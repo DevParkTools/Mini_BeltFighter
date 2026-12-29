@@ -55,11 +55,10 @@ function draw(){
  lx.globalAlpha=1;
  if(mode==='title')drawTitle();
  else{
-  const sh=OPT.shake?shake/PXK:0;
+  const sh=OPT.shake?shake*.4/PXK:0;
   if(sh>0)lxBase(rnd(-sh,sh),rnd(-sh,sh));
   if(mode==='town')bgTown();else if(D)bgDungeon();
   worldPx();
-  if(hitstop>2){lx.globalAlpha=0.14;lx.fillStyle='#fff';lx.fillRect(0,0,LW,LH);lx.globalAlpha=1;}
   if(OPT.shake)DPFX.rise(shake,7,14,(OX+lxp(P.x)*PXK*S)/W,(OY+lyp(P.y-50)*PXK*S)/H);
   DPFX.radial(ctx,cv,Math.round(OX*DPR),Math.round(titleOY()*DPR),Math.round(VW*S*DPR),Math.round(VH*S*DPR));
   lxBase();
